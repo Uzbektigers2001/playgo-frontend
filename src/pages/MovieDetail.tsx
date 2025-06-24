@@ -1,12 +1,17 @@
-
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Play, Star, Clock, Eye, Bookmark, Share2, Heart, ChevronLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Star, Clock, Eye, Bookmark, Share2, Heart, ChevronLeft } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Header from "@/components/Header";
 import VideoPlayer from "@/components/VideoPlayer";
+import { 
+  WatchNowButton, 
+  BackButton, 
+  MoreInfoButton, 
+  ContinueWatchingButton 
+} from "@/components/ui/action-buttons";
+import { StreamingButton } from "@/components/ui/streaming-button";
 
 const MovieDetail = () => {
   const { id } = useParams();
@@ -67,12 +72,7 @@ const MovieDetail = () => {
           </div>
           
           <div className="container mx-auto px-4 relative z-10 h-full flex items-end pb-8">
-            <div className="flex items-center space-x-2 text-gray-300">
-              <Link to="/" className="hover:text-white transition-colors">
-                <ChevronLeft className="w-5 h-5" />
-              </Link>
-              <span>Orqaga</span>
-            </div>
+            <BackButton onClick={() => window.history.back()} />
           </div>
         </section>
 
@@ -89,29 +89,26 @@ const MovieDetail = () => {
                 />
                 
                 <div className="mt-6 space-y-4">
-                  <Button 
-                    className="w-full bg-red-600 hover:bg-red-700 text-lg py-6"
+                  <WatchNowButton 
                     onClick={() => setIsTrailerPlaying(true)}
-                  >
-                    <Play className="w-5 h-5 mr-2 fill-current" />
-                    Tomosha qilish
-                  </Button>
+                    className="w-full"
+                  />
                   
                   <div className="flex space-x-2">
-                    <Button variant="outline" className="flex-1 border-slate-600 text-white hover:bg-slate-800">
+                    <StreamingButton variant="outline" className="flex-1">
                       <Bookmark className="w-4 h-4 mr-2" />
                       Saqlab qoʻyish
-                    </Button>
-                    <Button variant="outline" className="flex-1 border-slate-600 text-white hover:bg-slate-800">
+                    </StreamingButton>
+                    <StreamingButton variant="outline" className="flex-1">
                       <Heart className="w-4 h-4 mr-2" />
                       Yoqtirish
-                    </Button>
+                    </StreamingButton>
                   </div>
                   
-                  <Button variant="outline" className="w-full border-slate-600 text-white hover:bg-slate-800">
+                  <StreamingButton variant="ghost" className="w-full">
                     <Share2 className="w-4 h-4 mr-2" />
                     Ulashish
-                  </Button>
+                  </StreamingButton>
                 </div>
               </div>
             </div>
