@@ -77,7 +77,7 @@ export const SignInButton = ({ loading, ...props }: ActionButtonProps) => (
 );
 
 export const MyProfileButton = ({ loading, ...props }: ActionButtonProps) => (
-  <StreamingButton variant="blue" variant="outline" loading={loading} {...props}>
+  <StreamingButton variant="outline" loading={loading} {...props}>
     <User />
     Profilim
   </StreamingButton>
