@@ -95,7 +95,7 @@ export default function MovieInfo({ movie }: MovieInfoProps) {
       {/* Movie Poster */}
       <div className="lg:col-span-1">
         <div className="sticky top-24">
-          <img src={movie.posterUrl || "/placeholder.svg"} alt={movie.title} className="w-full rounded-lg shadow-2xl" />
+          <img src={movie.poster || "/placeholder.svg"} alt={movie.title} className="w-full rounded-lg shadow-2xl" />
 
           {/* Action Buttons */}
           <div className="flex flex-col space-y-3 mt-6">

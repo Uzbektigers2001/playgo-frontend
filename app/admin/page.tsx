@@ -31,7 +31,7 @@ export default function AdminDashboard() {
       <div className="space-y-8">
         <div>
           <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-          <p className="text-gray-400 mt-2">Welcome back, {user.name}</p>
+          <p className="text-gray-400 mt-2">Welcome back, {user.firstName}</p>
         </div>
 
         <DashboardStats />

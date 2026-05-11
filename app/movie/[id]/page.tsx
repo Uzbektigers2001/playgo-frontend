@@ -29,7 +29,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
       <main className="pt-20">
         {/* Video Player Section */}
         <section className="relative">
-          <VideoPlayer src={movie.videoUrl} poster={movie.posterUrl} title={movie.title} />
+          <VideoPlayer src={movie.streamUrl} poster={movie.poster} title={movie.title} />
         </section>
 
         {/* Movie Information */}
